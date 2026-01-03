@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Game Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+      position: relative;
+    }
+
+    #resetBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #f44336;
+      color: white;
+    }
+
+    .score-board {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .score-box {
+      width: 100px;
+      height: 100px;
+      line-height: 100px;
+      font-size: 24px;
+      color: white;
+      cursor: pointer;
+      border-radius: 10px;
+      user-select: none;
+      border: 3px solid transparent;
+    }
+
+    .score-box.selected {
+      border-color: black;
+    }
+
+    .red { background-color: red; }
+    .blue { background-color: blue; }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      gap: 15px;
+      justify-content: center;
+      justify-items: center;
+    }
+
+    .point-button {
+      width: 100px;
+      cursor: pointer;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background-color: #ccc;
+      padding: 5px;
+    }
+
+    .button-img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reset Button -->
+  <button id="resetBtn">Reset Game</button>
+
+  <h1>Animal Game Counter</h1>
+
+  <div class="score-board">
+    <div id="redScore" class="score-box red selected">0</div>
+    <div id="blueScore" class="score-box blue">0</div>
+  </div>
+
+  <div class="buttons">
+    <!-- Buttons with placeholder images -->
+    <div class="point-button" data-type="cow">
+      <img class="button-img" src="images/cow.png" alt="Cow">
+      Cow
+    </div>
+    <div class="point-button" data-type="deadCows">
+      <img class="button-img" src="images/dead_cows.png" alt="Dead Cows">
+      Dead Cows
+    </div>
+    <div class="point-button" data-type="vet">
+      <img class="button-img" src="images/vet.png" alt="Vet">
+      Vet
+    </div>
+    <div class="point-button" data-type="mammal">
+      <img class="button-img" src="images/mammal.png" alt="Mammal">
+      Mammal
+    </div>
+    <div class="point-button" data-type="llama">
+      <img class="button-img" src="images/llama.png" alt="Llama">
+      Llama
+    </div>
+    <div class="point-button" data-type="killAnimals">
+      <img class="button-img" src="images/kill_animals.png" alt="Kill Animals">
+      Kill Animals
+    </div>
+    <div class="point-button" data-type="cement">
+      <img class="button-img" src="images/cement.png" alt="Cement">
+      Cement
+    </div>
+    <div class="point-button" data-type="wood">
+      <img class="button-img" src="images/wood.png" alt="Wood">
+      Wood
+    </div>
+    <div class="point-button" data-type="plastic">
+      <img class="button-img" src="images/plastic.png" alt="Plastic">
+      Plastic
+    </div>
+    <div class="point-button" data-type="metal">
+      <img class="button-img" src="images/metal.png" alt="Metal">
+      Metal
+    </div>
+  </div>
+
+  <script>
+    let selectedScore = 'redScore';
+
+    const scores = { redScore: 0, blueScore: 0 };
+    const cows = { redScore: 0, blueScore: 0 };
+
+    const redBox = document.getElementById('redScore');
+    const blueBox = document.getElementById('blueScore');
+
+    redBox.addEventListener('click', () => selectBox('redScore'));
+    blueBox.addEventListener('click', () => selectBox('blueScore'));
+
+    function selectBox(boxId) {
+      selectedScore = boxId;
+      redBox.classList.toggle('selected', boxId === 'redScore');
+      blueBox.classList.toggle('selected', boxId === 'blueScore');
+    }
+
+    document.querySelectorAll('.point-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const type = button.getAttribute('data-type');
+        const scoreBox = selectedScore;
+
+        switch(type) {
+          case 'cow':
+            scores[scoreBox] += 1;
+            cows[scoreBox] += 1;
+            break;
+          case 'deadCows':
+            scores[scoreBox] = 0;
+            break;
+          case 'vet':
+            scores[scoreBox] += cows[scoreBox];
+            break;
+          case 'mammal':
+            scores[scoreBox] += 0.5;
+            break;
+          case 'llama':
+            scores[scoreBox] += 1.5;
+            break;
+          case 'cement':
+          case 'wood':
+          case 'plastic':
+          case 'metal':
+            scores[scoreBox] += 0.25;
+            break;
+        }
+
+        document.getElementById(scoreBox).textContent = scores[scoreBox];
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      scores.redScore = 0;
+      scores.blueScore = 0;
+      cows.redScore = 0;
+      cows.blueScore = 0;
+      redBox.textContent = 0;
+      blueBox.textContent = 0;
+    });
+  </script>
+
+</body>
+</html>
